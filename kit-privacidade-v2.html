@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit de Privacidade 2</title>
+<style>
+:root{--bg:#0e1319;--panel:#17202a;--line:#2a3745;--text:#eaf1f7;--mute:#8fa1b3;--acc:#4fd1a5;--warn:#f2b84b;--bad:#ff7b7b;--blue:#6aa8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "Segoe UI",system-ui,sans-serif;padding:14px;max-width:760px;margin-inline:auto}
+h1{font-size:1.5rem;margin:6px 0 2px}
+.sub{color:var(--mute);margin:0 0 12px;font-size:.93rem}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+nav button{flex:0 0 auto;background:var(--panel);color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}
+nav button.on{background:var(--acc);color:#06241a;border-color:var(--acc);font-weight:700}
+section{display:none}section.on{display:block}
+label{display:block;color:var(--mute);font-size:.9rem;margin:12px 0 6px}
+input[type=text],input[type=email],input[type=password]{width:100%;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit}
+input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{margin-top:12px;width:100%;border:0;border-radius:10px;padding:12px;font:700 1rem inherit;background:var(--acc);color:#06241a;cursor:pointer}
+.btn:disabled{opacity:.5}
+.btn.ghost{background:var(--panel);color:var(--text);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.lnk{display:block;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 8px;color:var(--text);text-decoration:none;font-size:.95rem}
+.lnk:hover{border-color:var(--acc)}
+.note{background:var(--panel);border-left:3px solid var(--warn);padding:10px 12px;border-radius:6px;color:var(--mute);font-size:.88rem;margin:10px 0}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:6px}
+.row a{color:var(--blue);font-size:.85rem}
+.tag{font-size:.8rem;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.free{background:#14382c;color:var(--acc)}.taken{background:#40201f;color:var(--bad)}.unk{background:#3a3220;color:var(--warn)}.wait{background:var(--line);color:var(--mute)}
+.box{margin-top:12px;padding:12px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+.chk{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px;cursor:pointer}
+.chk input{margin-top:5px}
+img.pv{max-width:100%;border-radius:10px;margin-top:10px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<h1>Kit de Privacidade 2</h1>
+<p class="sub">Verificações automáticas para cuidar dos seus próprios dados. Nenhuma ferramenta identifica pessoas.</p>
+
+<nav id="tabs">
+  <button data-t="user" class="on">Username</button>
+  <button data-t="pass">Senha</button>
+  <button data-t="mail">E-mail</button>
+  <button data-t="img">Imagem</button>
+  <button data-t="expo">Exposição</button>
+  <button data-t="fake">Perfil falso</button>
+</nav>
+
+<section id="user" class="on">
+  <label for="u">Nome de usuário que você quer usar</label>
+  <input id="u" type="text" placeholder="ex.: kaori_art" autocapitalize="off" autocomplete="off">
+  <button class="btn" id="ugo">Verificar agora</button>
+  <div class="bar"><i id="ubar"></i></div>
+  <div id="ures"></div>
+  <div class="note">Mostra só se o nome está livre ou ocupado em cada site, nada sobre quem é o dono. Sites como Instagram, TikTok e X bloqueiam verificação automática, então aparecem com link para checar na mão.</div>
+</section>
+
+<section id="pass">
+  <div class="note">Sua senha nunca sai do aparelho. O app calcula uma assinatura dela e envia só os 5 primeiros caracteres para o serviço Pwned Passwords, que devolve uma lista para comparar aqui.</div>
+  <label for="pw">Senha para testar</label>
+  <input id="pw" type="password" autocomplete="off">
+  <button class="btn" id="pgo">Verificar senha</button>
+  <div id="pres"></div>
+</section>
+
+<section id="mail">
+  <div class="note">Seu e-mail é enviado ao serviço XposedOrNot para a consulta. Use só o seu.</div>
+  <label for="em">Seu e-mail</label>
+  <input id="em" type="email" placeholder="voce@exemplo.com" autocomplete="off">
+  <button class="btn" id="mgo">Verificar vazamentos</button>
+  <div id="mres"></div>
+  <div class="grid">
+    <a class="lnk" href="https://haveibeenpwned.com/" target="_blank" rel="noopener">Conferir no HIBP</a>
+    <a class="lnk" href="https://monitor.mozilla.org/" target="_blank" rel="noopener">Firefox Monitor</a>
+  </div>
+</section>
+
+<section id="img">
+  <div class="note">A análise é feita no seu aparelho: a foto não é enviada a ninguém.</div>
+  <label for="f">Escolha uma foto sua</label>
+  <input id="f" type="file" accept="image/*">
+  <div id="ires"></div>
+  <p class="sub" style="margin-top:14px">Achar a origem de uma arte ou meme:</p>
+  <div class="grid">
+    <a class="lnk" href="https://saucenao.com/" target="_blank" rel="noopener">SauceNAO (anime)</a>
+    <a class="lnk" href="https://lens.google.com/" target="_blank" rel="noopener">Google Lens</a>
+    <a class="lnk" href="https://tineye.com/" target="_blank" rel="noopener">TinEye</a>
+    <a class="lnk" href="https://www.bing.com/visualsearch" target="_blank" rel="noopener">Bing Visual</a>
+  </div>
+</section>
+
+<section id="expo">
+  <div class="note">Use só com seus próprios dados.</div>
+  <label for="nm">Seu nome completo</label>
+  <input id="nm" type="text">
+  <label for="em2">Seu e-mail (opcional)</label>
+  <input id="em2" type="email">
+  <label for="tl">Seu telefone (opcional)</label>
+  <input id="tl" type="text">
+  <div class="grid" id="elinks"></div>
+  <p class="sub" style="margin-top:14px">Limpeza (o progresso fica salvo):</p>
+  <div id="todo"></div>
+</section>
+
+<section id="fake">
+  <p class="sub">Marque o que você vê no perfil.</p>
+  <div id="items"></div>
+  <div class="box" id="fres">Marque os itens para ver a avaliação.</div>
+</section>
+
+<script>
+const $ = s => document.querySelector(s);
+const enc = encodeURIComponent;
+const store = { get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch(e){ return d; } },
+                set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
+
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === b.dataset.t));
+});
+
+async function req(url, ms = 9000){
+  const c = new AbortController(); const t = setTimeout(() => c.abort(), ms);
+  try { const r = await fetch(url, { signal: c.signal }); const text = await r.text(); return { status: r.status, text }; }
+  finally { clearTimeout(t); }
+}
+const json = s => { try { return JSON.parse(s); } catch(e){ return null; } };
+
+/* ---------- Username ---------- */
+const AUTO = [
+  ['GitHub', u => `https://api.github.com/users/${u}`, r => r.status === 200 ? 'taken' : r.status === 404 ? 'free' : 'unk', u => `https://github.com/${u}`],
+  ['GitLab', u => `https://gitlab.com/api/v4/users?username=${u}`, r => { const j = json(r.text); return r.status === 200 && Array.isArray(j) ? (j.length ? 'taken' : 'free') : 'unk'; }, u => `https://gitlab.com/${u}`],
+  ['Reddit', u => `https://www.reddit.com/user/${u}/about.json`, r => r.status === 200 ? 'taken' : r.status === 404 ? 'free' : 'unk', u => `https://www.reddit.com/user/${u}`],
+  ['Bluesky', u => `https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=${u}.bsky.social`, r => r.status === 200 ? 'taken' : r.status === 400 ? 'free' : 'unk', u => `https://bsky.app/profile/${u}.bsky.social`],
+  ['Mastodon.social', u => `https://mastodon.social/api/v1/accounts/lookup?acct=${u}`, r => r.status === 200 ? 'taken' : r.status === 404 ? 'free' : 'unk', u => `https://mastodon.social/@${u}`],
+  ['Lichess', u => `https://lichess.org/api/user/${u}`, r => r.status === 200 ? 'taken' : r.status === 404 ? 'free' : 'unk', u => `https://lichess.org/@/${u}`],
+  ['Chess.com', u => `https://api.chess.com/pub/player/${u}`, r => r.status === 200 ? 'taken' : r.status === 404 ? 'free' : 'unk', u => `https://www.chess.com/member/${u}`],
+  ['Hacker News', u => `https://hacker-news.firebaseio.com/v0/user/${u}.json`, r => r.status === 200 ? (r.text.trim() === 'null' ? 'free' : 'taken') : 'unk', u => `https://news.ycombinator.com/user?id=${u}`],
+  ['DEV.to', u => `https://dev.to/api/users/by_username?url=${u}`, r => r.status === 200 ? 'taken' : r.status === 404 ? 'free' : 'unk', u => `https://dev.to/${u}`],
+  ['Codeberg', u => `https://codeberg.org/api/v1/users/${u}`, r => r.status === 200 ? 'taken' : r.status === 404 ? 'free' : 'unk', u => `https://codeberg.org/${u}`],
+  ['Docker Hub', u => `https://hub.docker.com/v2/users/${u}/`, r => r.status === 200 ? 'taken' : r.status === 404 ? 'free' : 'unk', u => `https://hub.docker.com/u/${u}`],
+  ['Keybase', u => `https://keybase.io/_/api/1.0/user/lookup.json?usernames=${u}`, r => { const j = json(r.text); return j && j.them ? (j.them[0] ? 'taken' : 'free') : 'unk'; }, u => `https://keybase.io/${u}`]
+];
+const MANUAL = [
+  ['Instagram', u => `https://www.instagram.com/${u}/`], ['TikTok', u => `https://www.tiktok.com/@${u}`],
+  ['X / Twitter', u => `https://x.com/${u}`], ['YouTube', u => `https://www.youtube.com/@${u}`],
+  ['Twitch', u => `https://www.twitch.tv/${u}`], ['Pinterest', u => `https://www.pinterest.com/${u}/`],
+  ['Threads', u => `https://www.threads.net/@${u}`], ['Pixiv', u => `https://www.pixiv.net/search_user.php?nick=${u}`]
+];
+const LABEL = { free: 'Livre', taken: 'Em uso', unk: 'Não deu para verificar', wait: 'Verificando…' };
+
+$('#ugo').onclick = async () => {
+  const raw = $('#u').value.trim().replace(/^@/, '');
+  if(!/^[A-Za-z0-9_.-]{3,30}$/.test(raw)){ $('#ures').innerHTML = '<div class="box">Use de 3 a 30 caracteres: letras, números, ponto, hífen ou sublinhado.</div>'; return; }
+  const u = enc(raw), btn = $('#ugo'); btn.disabled = true;
+  const out = $('#ures'); out.innerHTML = '';
+  const rows = AUTO.map(([n, , , link]) => {
+    const d = document.createElement('div'); d.className = 'row';
+    d.innerHTML = `<span>${n}</span><span><span class="tag wait">${LABEL.wait}</span></span>`;
+    out.appendChild(d); return d;
+  });
+  let done = 0;
+  await Promise.all(AUTO.map(async ([n, url, judge, link], i) => {
+    let st = 'unk';
+    try { st = judge(await req(url(u))); } catch(e) { st = 'unk'; }
+    rows[i].lastElementChild.innerHTML = `<span class="tag ${st}">${LABEL[st]}</span> ` + (st === 'unk' ? `<a target="_blank" rel="noopener" href="${link(u)}">abrir</a>` : '');
+    $('#ubar').style.width = (++done / AUTO.length * 100) + '%';
+  }));
+  const m = document.createElement('div'); m.className = 'sub'; m.style.marginTop = '14px';
+  m.textContent = 'Estes não permitem verificação automática. Toque para conferir:'; out.appendChild(m);
+  const g = document.createElement('div'); g.className = 'grid';
+  g.innerHTML = MANUAL.map(([n, f]) => `<a class="lnk" target="_blank" rel="noopener" href="${f(u)}">${n}</a>`).join('');
+  out.appendChild(g);
+  btn.disabled = false;
+};
+
+/* ---------- Senha (k-anonymity) ---------- */
+$('#pgo').onclick = async () => {
+  const pw = $('#pw').value, out = $('#pres');
+  if(!pw){ out.innerHTML = '<div class="box">Digite uma senha.</div>'; return; }
+  out.innerHTML = '<div class="box">Verificando…</div>';
+  try {
+    const buf = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(pw));
+    const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+    const r = await req(`https://api.pwnedpasswords.com/range/${hex.slice(0,5)}`);
+    if(r.status !== 200) throw new Error('status ' + r.status);
+    const hit = r.text.split('\n').map(l => l.trim().split(':')).find(([h]) => h === hex.slice(5));
+    const n = hit ? +hit[1] : 0;
+    const len = pw.length, mix = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/].filter(x => x.test(pw)).length;
+    const forca = len >= 14 && mix >= 3 ? 'boa' : len >= 10 && mix >= 2 ? 'média' : 'fraca';
+    out.innerHTML = n
+      ? `<div class="box"><span class="tag taken">Vazada</span> Esta senha apareceu em vazamentos cerca de ${n.toLocaleString('pt-BR')} vezes. Não use mais, em nenhum site.</div>`
+      : `<div class="box"><span class="tag free">Não encontrada</span> Não aparece nos vazamentos conhecidos. Pelo tamanho e variedade, a força parece <b>${forca}</b>. Use uma senha diferente em cada site.</div>`;
+  } catch(e) {
+    out.innerHTML = '<div class="box"><span class="tag unk">Sem resposta</span> Não deu para consultar o serviço agora. Se você abriu o app direto do arquivo, o navegador pode estar bloqueando. Veja a dica no fim da página.</div>';
+  }
+};
+
+/* ---------- E-mail ---------- */
+$('#mgo').onclick = async () => {
+  const e = $('#em').value.trim(), out = $('#mres');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){ out.innerHTML = '<div class="box">Digite um e-mail válido.</div>'; return; }
+  out.innerHTML = '<div class="box">Consultando…</div>';
+  try {
+    const r = await req(`https://api.xposedornot.com/v1/check-email/${enc(e)}`);
+    if(r.status === 404){ out.innerHTML = '<div class="box"><span class="tag free">Nada encontrado</span> Este e-mail não aparece nos vazamentos conhecidos pelo serviço.</div>'; return; }
+    if(r.status === 429){ out.innerHTML = '<div class="box"><span class="tag unk">Limite</span> Muitas consultas. Espere alguns minutos.</div>'; return; }
+    const j = json(r.text); const names = j && j.breaches ? [].concat(...j.breaches) : null;
+    if(!names) throw new Error('formato');
+    out.innerHTML = `<div class="box"><span class="tag taken">Encontrado em ${names.length} vazamento(s)</span><p>${names.map(n => n.replace(/</g,'&lt;')).join(', ')}</p><p class="sub">O que fazer: troque a senha nesses serviços e em todo lugar onde usava a mesma, ative a verificação em duas etapas e use um gerenciador de senhas.</p></div>`;
+  } catch(err) {
+    out.innerHTML = '<div class="box"><span class="tag unk">Sem resposta</span> Não deu para consultar agora. Use os botões abaixo para conferir no site.</div>';
+  }
+};
+
+/* ---------- Imagem (local) ---------- */
+function exifInfo(buf){
+  const v = new DataView(buf);
+  if(v.getUint16(0) !== 0xFFD8) return { jpeg: false };
+  let p = 2;
+  while(p + 4 < v.byteLength){
+    const mk = v.getUint16(p), len = v.getUint16(p + 2);
+    if(mk === 0xFFE1 && v.getUint32(p + 4) === 0x45786966){
+      const t = p + 10, le = v.getUint16(t) === 0x4949;
+      const ifd = t + v.getUint32(t + 4, le), n = v.getUint16(ifd, le);
+      const tags = []; for(let i = 0; i < n; i++) tags.push(v.getUint16(ifd + 2 + i * 12, le));
+      return { jpeg: true, exif: true, gps: tags.includes(0x8825), cam: tags.includes(0x010F) || tags.includes(0x0110) };
+    }
+    if((mk & 0xFF00) !== 0xFF00 || mk === 0xFFDA) break;
+    p += 2 + len;
+  }
+  return { jpeg: true, exif: false };
+}
+$('#f').onchange = async ev => {
+  const f = ev.target.files[0], out = $('#ires'); if(!f) return;
+  const buf = await f.arrayBuffer(); let info = {};
+  try { info = exifInfo(buf); } catch(e) {}
+  const url = URL.createObjectURL(f);
+  let msg;
+  if(info.gps) msg = '<span class="tag taken">Tem localização GPS</span> Quem receber esta foto pode ver onde ela foi tirada.';
+  else if(info.exif) msg = '<span class="tag unk">Tem metadados</span> Há dados como modelo do aparelho e data' + (info.cam ? ' (modelo do celular/câmera)' : '') + ', mas sem GPS.';
+  else if(info.jpeg) msg = '<span class="tag free">Sem metadados</span> Nenhum dado extra encontrado.';
+  else msg = '<span class="tag wait">Formato não JPEG</span> Não consegui ler os metadados, mas você ainda pode gerar uma cópia limpa.';
+  out.innerHTML = `<div class="box">${msg}<button class="btn" id="clean">Gerar cópia limpa (sem metadados)</button></div><img class="pv" src="${url}" alt="Prévia">`;
+  $('#clean').onclick = () => {
+    const im = new Image(); im.onload = () => {
+      const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+      c.getContext('2d').drawImage(im, 0, 0);
+      c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'foto-limpa.jpg'; a.click(); }, 'image/jpeg', 0.92);
+    }; im.src = url;
+  };
+};
+
+/* ---------- Exposição ---------- */
+function drawExpo(){
+  const nm = $('#nm').value.trim(), em = $('#em2').value.trim(), tl = $('#tl').value.trim(), L = [];
+  const q = s => enc('"' + s + '"');
+  if(nm){ L.push(['Google: meu nome', `https://www.google.com/search?q=${q(nm)}`], ['Imagens: meu nome', `https://www.google.com/search?tbm=isch&q=${q(nm)}`], ['Bing: meu nome', `https://www.bing.com/search?q=${q(nm)}`]); }
+  if(em) L.push(['Google: meu e-mail', `https://www.google.com/search?q=${q(em)}`]);
+  if(tl) L.push(['Google: meu telefone', `https://www.google.com/search?q=${q(tl)}`]);
+  $('#elinks').innerHTML = L.length ? L.map(([n,h]) => `<a class="lnk" target="_blank" rel="noopener" href="${h}">${n}</a>`).join('') : '<span class="sub">Preencha um campo para gerar as buscas.</span>';
+}
+['#nm','#em2','#tl'].forEach(s => $(s).oninput = drawExpo); drawExpo();
+const TODO = ['Buscar meu nome, e-mail e telefone e anotar o que aparece', 'Pedir ao Google a remoção de resultados com meus dados pessoais', 'Pedir exclusão nos sites que listam dados (procure o link de privacidade de cada um)', 'Deixar privadas as fotos e postagens antigas nas redes sociais', 'Ativar a verificação em duas etapas nas contas principais', 'Apagar contas que não uso mais'];
+const doneL = store.get('todo', []);
+$('#todo').innerHTML = TODO.map((t, i) => `<label class="chk"><input type="checkbox" data-i="${i}" ${doneL.includes(i) ? 'checked' : ''}><span>${t}</span></label>`).join('');
+document.querySelectorAll('#todo input').forEach(c => c.onchange = () => store.set('todo', [...document.querySelectorAll('#todo input:checked')].map(x => +x.dataset.i)));
+
+/* ---------- Perfil falso ---------- */
+const FLAGS = [['Conta criada há poucos dias ou semanas', 2], ['Poucas fotos, ou todas parecem de banco de imagens', 2], ['Pede dinheiro, pix, vale-presente ou "investimento"', 4], ['Quer levar a conversa para outro app', 2], ['Muitos seguidores mas quase nenhuma interação real', 1], ['Nome de usuário com muitos números', 1], ['Promete ganhos, prêmios ou sorteios', 3], ['Evita chamada de vídeo ou áudio', 2], ['Manda links encurtados ou pede códigos de verificação', 4], ['Diz ser de empresa ou famoso, mas a conta não é verificada', 2], ['Escreve com urgência ("só hoje", "rápido")', 1]];
+$('#items').innerHTML = FLAGS.map(([t, p]) => `<label class="chk"><input type="checkbox" data-p="${p}"><span>${t}</span></label>`).join('');
+function score(){
+  const n = [...document.querySelectorAll('#items input:checked')], s = n.reduce((a, b) => a + +b.dataset.p, 0);
+  $('#fres').innerHTML = !n.length ? 'Marque os itens para ver a avaliação.'
+    : s >= 7 ? '<span class="tag taken">Risco alto</span> Muito provável que seja golpe. Não envie dinheiro nem códigos. Bloqueie e denuncie o perfil.'
+    : s >= 3 ? '<span class="tag unk">Risco médio</span> Desconfie e confirme por outro canal antes de confiar.'
+    : '<span class="tag free">Risco baixo</span> Pelos sinais marcados, mas continue atento.';
+}
+document.querySelectorAll('#items input').forEach(c => c.onchange = score);
+</script>
+<p class="sub" style="margin-top:22px">Dica: as verificações automáticas dependem do navegador permitir consultas a outros sites. Se tudo aparecer como "Não deu para verificar", hospede o arquivo gratuitamente (GitHub Pages ou Netlify Drop) e abra pelo endereço https gerado.</p>
+</body>
+</html>
